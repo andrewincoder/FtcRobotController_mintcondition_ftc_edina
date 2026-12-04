@@ -63,7 +63,7 @@ import java.util.concurrent.TimeUnit;
  *
  * The robot starts against the wall, launches, then drives away from the wall.
  */
-@Autonomous(name="Autonomouslaunchforwardandback", group = "robot")
+@Autonomous(name="Autonomouslaunchstrafe", group = "robot")
 //@Disabled
 public class StarterBotAutolaunchforwardandback extends OpMode {
     /*

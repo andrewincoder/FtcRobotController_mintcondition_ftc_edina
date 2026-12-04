@@ -53,7 +53,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
  *
  * The robot starts against the wall, launches elements, drives forward, and then drives back.
  */
-@Autonomous(name = "Auto Launch Forward and Back Copy 2", group = "robot")
+@Autonomous(name = "Auto Launch Forward", group = "robot")
 public class StarterBotAutolaunchforwardandbackcopy2 extends LinearOpMode {
 
     public final int LAUNCHER_TARGET_VELOCITY = 1250;
@@ -169,11 +169,11 @@ public class StarterBotAutolaunchforwardandbackcopy2 extends LinearOpMode {
             rightIntakeServo.setPower(0);
             launcher.setVelocity(0);
 
-            //telemetry.addData("Status", "Launch complete! Driving forward...");
-            //telemetry.update();
+            telemetry.addData("Status", "Launch complete! Driving forward...");
+            telemetry.update();
 
-            // 4) Drive forward 750 mm
-            //drive(DRIVE_SPEED, 600, DistanceUnit.MM, 0.5);
+            // 4) Drive forward 600 mm
+            drive(DRIVE_SPEED, 600, DistanceUnit.MM, 0.5);
 
             telemetry.addData("Status", "Driving backward...");
             telemetry.update();

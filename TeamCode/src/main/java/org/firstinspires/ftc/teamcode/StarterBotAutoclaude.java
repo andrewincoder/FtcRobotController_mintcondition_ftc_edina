@@ -61,7 +61,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
  *
  * The robot starts against the wall, launches, then drives away from the wall.
  */
-@Autonomous(name="Autonomous", group = "robot")
+@Autonomous(name="Autonomouspark", group = "robot")
 //@Disabled
 public class StarterBotAutoclaude extends OpMode {
     /*
