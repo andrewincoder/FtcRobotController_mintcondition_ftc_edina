@@ -130,48 +130,48 @@ public class StarterBotAutoDelayedLaunchThenPark extends LinearOpMode {
             ElapsedTime robotLauncherDelay = new ElapsedTime();
             //Waits 10 seconds
             if(robotLauncherDelay.seconds() >= 10) {
-            // 1) Spin up the launcher and wait until it's fast enough
-            launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
-            timer.reset();
-            while (opModeIsActive()
-                    && launcher.getVelocity() < LAUNCHER_MIN_VELOCITY
-                    && timer.seconds() < SPINUP_TIMEOUT) {
-                telemetry.addData("Status", "Spinning up launcher");
-                telemetry.addData("Velocity", launcher.getVelocity());
-                telemetry.update();
-            }
-            }
-
-            // 2) Feed elements into the launcher for LAUNCH_DURATION seconds
-            timer.reset();
-            while (opModeIsActive() && timer.seconds() < LAUNCH_DURATION) {
+                // 1) Spin up the launcher and wait until it's fast enough
                 launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
+                timer.reset();
+                while (opModeIsActive()
+                        && launcher.getVelocity() < LAUNCHER_MIN_VELOCITY
+                        && timer.seconds() < SPINUP_TIMEOUT) {
+                    telemetry.addData("Status", "Spinning up launcher");
+                    telemetry.addData("Velocity", launcher.getVelocity());
+                    telemetry.update();
 
-                if (launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
-                    windmillServo.setPower(1);
-                    intake.setPower(0.5);
-                    leftIntakeServo.setPower(0.5);
-                    rightIntakeServo.setPower(0.5);
-                } else {
-                    windmillServo.setPower(0);
-                    intake.setPower(0);
-                    leftIntakeServo.setPower(0);
-                    rightIntakeServo.setPower(0);
                 }
 
-                telemetry.addData("Status", "Launching");
-                telemetry.addData("Velocity", launcher.getVelocity());
-                telemetry.addData("Time left", "%.1f", LAUNCH_DURATION - timer.seconds());
-                telemetry.update();
+                // 2) Feed elements into the launcher for LAUNCH_DURATION seconds
+                timer.reset();
+                while (opModeIsActive() && timer.seconds() < LAUNCH_DURATION) {
+                    launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
+
+                    if (launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
+                        windmillServo.setPower(1);
+                        intake.setPower(0.5);
+                        leftIntakeServo.setPower(0.5);
+                        rightIntakeServo.setPower(0.5);
+                    } else {
+                        windmillServo.setPower(0);
+                        intake.setPower(0);
+                        leftIntakeServo.setPower(0);
+                        rightIntakeServo.setPower(0);
+                    }
+
+                    telemetry.addData("Status", "Launching");
+                    telemetry.addData("Velocity", launcher.getVelocity());
+                    telemetry.addData("Time left", "%.1f", LAUNCH_DURATION - timer.seconds());
+                    telemetry.update();
+                }
+
+                // 3) Shut launcher and intake down
+                windmillServo.setPower(0);
+                intake.setPower(0);
+                leftIntakeServo.setPower(0);
+                rightIntakeServo.setPower(0);
+                launcher.setVelocity(0);
             }
-
-            // 3) Shut launcher and intake down
-            windmillServo.setPower(0);
-            intake.setPower(0);
-            leftIntakeServo.setPower(0);
-            rightIntakeServo.setPower(0);
-            launcher.setVelocity(0);
-
             telemetry.addData("Status", "Launch complete! Driving forward...");
             telemetry.update();
 
