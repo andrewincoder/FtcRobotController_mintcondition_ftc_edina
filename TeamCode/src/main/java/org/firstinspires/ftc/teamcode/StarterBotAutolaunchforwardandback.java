@@ -36,6 +36,7 @@ import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 
 import androidx.annotation.NonNull;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -64,7 +65,7 @@ import java.util.concurrent.TimeUnit;
  * The robot starts against the wall, launches, then drives away from the wall.
  */
 @Autonomous(name="Autonomouslaunchstrafe", group = "robot")
-//@Disabled
+@Disabled
 public class StarterBotAutolaunchforwardandback extends OpMode {
     /*
      * Launcher velocity in encoder ticks per second (28 ticks/rev motor encoder).

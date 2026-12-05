@@ -37,6 +37,7 @@ import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
 import androidx.annotation.NonNull;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -54,6 +55,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
  * The robot starts against the wall, launches elements, drives forward, and then drives back.
  */
 @Autonomous(name = "Auto delay launch", group = "robot")
+@Disabled
 public class StarterBotAutolaunchforwardandbackcopy2 extends LinearOpMode {
 
     public final int LAUNCHER_TARGET_VELOCITY =

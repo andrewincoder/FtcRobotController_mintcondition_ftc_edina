@@ -74,6 +74,7 @@ public class StarterBotAutoDelayedLaunchThenPark extends LinearOpMode {
     final double STRAFE_CORRECTION = 1.15;
 
     private final ElapsedTime driveTimer = new ElapsedTime();
+    ElapsedTime robotLauncherDelay = new ElapsedTime();
 
     // Declare OpMode members.
     private DcMotor leftFrontDrive = null;
@@ -122,7 +123,7 @@ public class StarterBotAutoDelayedLaunchThenPark extends LinearOpMode {
 
         telemetry.addData("Status", "Initialized - ready to launch and drive");
         telemetry.update();
-        ElapsedTime robotLauncherDelay = new ElapsedTime();
+
 
         waitForStart();
 

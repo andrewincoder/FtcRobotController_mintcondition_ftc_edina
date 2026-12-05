@@ -183,7 +183,7 @@ public class StarterBotAutoclaude extends OpMode {
     public void loop() {
         switch (autonomousState) {
             case DRIVE_FORWARD:
-                if (drive(DRIVE_SPEED, 600, DistanceUnit.MM, 0.5)) {
+                if (drive(DRIVE_SPEED, -400, DistanceUnit.MM, 0.5)) {
                     autonomousState = AutonomousState.COMPLETE;
                 }
                 break;
