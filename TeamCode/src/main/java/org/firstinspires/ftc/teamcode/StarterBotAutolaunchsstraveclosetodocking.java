@@ -53,7 +53,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
  *
  * The robot starts against the wall, launches elements, strafes right, and then drives back.
  */
-@Autonomous(name = "Auto Launch Strafe and Back", group = "robot")
+@Autonomous(name = "AutoLaunch Strafe close to loding", group = "robot")
 public class StarterBotAutolaunchsstraveclosetodocking extends LinearOpMode {
 
     public final int LAUNCHER_TARGET_VELOCITY = 1250;
@@ -179,13 +179,13 @@ public class StarterBotAutolaunchsstraveclosetodocking extends LinearOpMode {
             telemetry.update();
 
             // 5) Strafe right 600 mm
-            strafe(DRIVE_SPEED, 1000, DistanceUnit.MM, 0.5);
+            strafe(DRIVE_SPEED, -1100, DistanceUnit.MM, 0.5);
 
             telemetry.addData("Status", "Driving backward...");
             telemetry.update();
 
             // 6) Drive backward -610 mm to return to start position
-            drive(DRIVE_SPEED, -210, DistanceUnit.MM, 0.5);
+            drive(DRIVE_SPEED, -180, DistanceUnit.MM, 0.5);
 
             telemetry.addData("Status", "Auto Complete! Returned to start.");
             telemetry.update();
