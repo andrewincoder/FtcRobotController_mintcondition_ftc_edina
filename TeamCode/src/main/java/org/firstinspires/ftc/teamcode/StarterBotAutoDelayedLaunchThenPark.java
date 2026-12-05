@@ -122,12 +122,13 @@ public class StarterBotAutoDelayedLaunchThenPark extends LinearOpMode {
 
         telemetry.addData("Status", "Initialized - ready to launch and drive");
         telemetry.update();
+        ElapsedTime robotLauncherDelay = new ElapsedTime();
 
         waitForStart();
 
         if (opModeIsActive()) {
             ElapsedTime timer = new ElapsedTime();
-            ElapsedTime robotLauncherDelay = new ElapsedTime();
+
             //Waits 10 seconds
             if(robotLauncherDelay.seconds() >= 10) {
                 // 1) Spin up the launcher and wait until it's fast enough
@@ -176,13 +177,13 @@ public class StarterBotAutoDelayedLaunchThenPark extends LinearOpMode {
             telemetry.update();
 
             // 4) Drive forward 600 mm
-            drive(DRIVE_SPEED, 600, DistanceUnit.MM, 0.5);
+            drive(DRIVE_SPEED, -600, DistanceUnit.MM, 0.5);
 
             telemetry.addData("Status", "Driving backward...");
             telemetry.update();
 
             // 5) Drive backward -750 mm to return to start
-            drive(DRIVE_SPEED, -600, DistanceUnit.MM, 0.5);
+            drive(DRIVE_SPEED, 605, DistanceUnit.MM, 0.5);
 
             telemetry.addData("Status", "Auto Complete! Returned to start.");
             telemetry.update();
