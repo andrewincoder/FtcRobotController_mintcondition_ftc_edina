@@ -56,7 +56,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 @Autonomous(name = "Auto delay launch", group = "robot")
 public class StarterBotAutolaunchforwardandbackcopy2 extends LinearOpMode {
 
-    public final int LAUNCHER_TARGET_VELOCITY = 1250;
+    public final int LAUNCHER_TARGET_VELOCITY =
+            1250;
     public final int LAUNCHER_MIN_VELOCITY = 1200;
 
     // How long to keep feeding elements into the launcher (seconds)
