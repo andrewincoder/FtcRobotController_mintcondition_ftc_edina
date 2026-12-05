@@ -53,7 +53,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
  *
  * The robot starts against the wall, launches elements, drives forward, and then drives back.
  */
-@Autonomous(name = "Auto Launch Forward", group = "robot")
+@Autonomous(name = "Auto delay launch", group = "robot")
 public class StarterBotAutolaunchforwardandbackcopy2 extends LinearOpMode {
 
     public final int LAUNCHER_TARGET_VELOCITY = 1250;
@@ -128,7 +128,7 @@ public class StarterBotAutolaunchforwardandbackcopy2 extends LinearOpMode {
         if (opModeIsActive()) {
             ElapsedTime timer = new ElapsedTime();
 
-            // 1) Spin up the launcher and wait until it's fast enough
+                // 1) Spin up launcher and wait for it to get up to speed
             launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
             timer.reset();
             while (opModeIsActive()
@@ -137,6 +137,7 @@ public class StarterBotAutolaunchforwardandbackcopy2 extends LinearOpMode {
                 telemetry.addData("Status", "Spinning up launcher");
                 telemetry.addData("Velocity", launcher.getVelocity());
                 telemetry.update();
+
             }
 
             // 2) Feed elements into the launcher for LAUNCH_DURATION seconds
