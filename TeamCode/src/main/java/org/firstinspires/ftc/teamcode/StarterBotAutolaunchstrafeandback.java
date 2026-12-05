@@ -173,19 +173,19 @@ public class StarterBotAutolaunchstrafeandback extends LinearOpMode {
             telemetry.update();
 
             // 4) Drive forward 10 mm
-            drive(DRIVE_SPEED, 10, DistanceUnit.MM, 0.5);
+            drive(DRIVE_SPEED, -250, DistanceUnit.MM, 0.5);
 
             telemetry.addData("Status", "Strafing right...");
             telemetry.update();
 
             // 5) Strafe right 600 mm
-            strafe(DRIVE_SPEED, 600, DistanceUnit.MM, 0.5);
+            strafe(DRIVE_SPEED, 1000, DistanceUnit.MM, 0.5);
 
             telemetry.addData("Status", "Driving backward...");
             telemetry.update();
 
             // 6) Drive backward -610 mm to return to start position
-            drive(DRIVE_SPEED, -610, DistanceUnit.MM, 0.5);
+            drive(DRIVE_SPEED, -2010, DistanceUnit.MM, 0.5);
 
             telemetry.addData("Status", "Auto Complete! Returned to start.");
             telemetry.update();
