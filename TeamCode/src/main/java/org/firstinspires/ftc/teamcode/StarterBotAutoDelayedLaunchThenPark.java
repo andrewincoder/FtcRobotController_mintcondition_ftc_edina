@@ -74,6 +74,7 @@ public class StarterBotAutoDelayedLaunchThenPark extends LinearOpMode {
     final double STRAFE_CORRECTION = 1.15;
 
     private final ElapsedTime driveTimer = new ElapsedTime();
+   public final ElapsedTime robotLauncherDelay = new ElapsedTime();
 
     // Declare OpMode members.
     private DcMotor leftFrontDrive = null;
@@ -127,9 +128,8 @@ public class StarterBotAutoDelayedLaunchThenPark extends LinearOpMode {
 
         if (opModeIsActive()) {
             ElapsedTime timer = new ElapsedTime();
-            ElapsedTime robotLauncherDelay = new ElapsedTime();
             //Waits 10 seconds
-            if(robotLauncherDelay.seconds() >= 10) {
+            if(robotLauncherDelay.seconds() > 10) {
                 // 1) Spin up the launcher and wait until it's fast enough
                 launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
                 timer.reset();
