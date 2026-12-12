@@ -53,7 +53,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
  *
  * The robot starts against the wall, launches elements, strafes right, and then drives back.
  */
-@Autonomous(name = "Auto Launch Strafe and Back", group = "robot")
+@Autonomous(name = "Auto Launch and park", group = "robot")
 public class StarterBotAutolaunchstrafeandback extends LinearOpMode {
 
     public final int LAUNCHER_TARGET_VELOCITY = 1250;
@@ -146,9 +146,9 @@ public class StarterBotAutolaunchstrafeandback extends LinearOpMode {
 
                 if (launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
                     windmillServo.setPower(1);
-                    intake.setPower(0.5);
-                    leftIntakeServo.setPower(0.5);
-                    rightIntakeServo.setPower(0.5);
+                    intake.setPower(-0.5);
+                    leftIntakeServo.setPower(-0.5);
+                    rightIntakeServo.setPower(-0.5);
                 } else {
                     windmillServo.setPower(0);
                     intake.setPower(0);

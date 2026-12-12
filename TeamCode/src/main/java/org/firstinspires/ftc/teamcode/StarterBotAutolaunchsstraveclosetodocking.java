@@ -53,7 +53,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
  *
  * The robot starts against the wall, launches elements, strafes right, and then drives back.
  */
-@Autonomous(name = "AutoLaunch Strafe close to loding", group = "robot")
+@Autonomous(name = "Auto Delay Launch and park(test)", group = "robot")
 public class StarterBotAutolaunchsstraveclosetodocking extends LinearOpMode {
 
     public final int LAUNCHER_TARGET_VELOCITY = 1250;
@@ -74,7 +74,8 @@ public class StarterBotAutolaunchsstraveclosetodocking extends LinearOpMode {
     final double STRAFE_CORRECTION = 1.15;
 
     private final ElapsedTime driveTimer = new ElapsedTime();
-
+    private final ElapsedTime waitTimer = new ElapsedTime();
+    public final ElapsedTime robotDelay = new ElapsedTime();
     // Declare OpMode members.
     private DcMotor leftFrontDrive = null;
     private DcMotor rightFrontDrive = null;
@@ -85,6 +86,7 @@ public class StarterBotAutolaunchsstraveclosetodocking extends LinearOpMode {
     private CRServo leftIntakeServo = null;
     private CRServo rightIntakeServo = null;
     private CRServo windmillServo = null;
+
 
     @Override
     public void runOpMode() {
@@ -129,48 +131,52 @@ public class StarterBotAutolaunchsstraveclosetodocking extends LinearOpMode {
             ElapsedTime timer = new ElapsedTime();
 
             // 1) Spin up the launcher and wait until it's fast enough
-            launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
-            timer.reset();
-            while (opModeIsActive()
-                    && launcher.getVelocity() < LAUNCHER_MIN_VELOCITY
-                    && timer.seconds() < SPINUP_TIMEOUT) {
-                telemetry.addData("Status", "Spinning up launcher");
-                telemetry.addData("Velocity", launcher.getVelocity());
-                telemetry.update();
-            }
-
-            // 2) Feed elements into the launcher for LAUNCH_DURATION seconds
-            timer.reset();
-            while (opModeIsActive() && timer.seconds() < LAUNCH_DURATION) {
+            sleep(10000);
                 launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
-
-                if (launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
-                    windmillServo.setPower(1);
-                    intake.setPower(0.5);
-                    leftIntakeServo.setPower(0.5);
-                    rightIntakeServo.setPower(0.5);
-                } else {
-                    windmillServo.setPower(0);
-                    intake.setPower(0);
-                    leftIntakeServo.setPower(0);
-                    rightIntakeServo.setPower(0);
+                timer.reset();
+                while (opModeIsActive()
+                        && launcher.getVelocity() < LAUNCHER_MIN_VELOCITY
+                        && timer.seconds() < SPINUP_TIMEOUT) {
+                    telemetry.addData("Status", "Spinning up launcher");
+                    telemetry.addData("Velocity", launcher.getVelocity());
+                    telemetry.update();
                 }
 
-                telemetry.addData("Status", "Launching");
-                telemetry.addData("Velocity", launcher.getVelocity());
-                telemetry.addData("Time left", "%.1f", LAUNCH_DURATION - timer.seconds());
+                // 2) Feed elements into the launcher for LAUNCH_DURATION seconds
+                timer.reset();
+                while (opModeIsActive() && timer.seconds() < LAUNCH_DURATION) {
+                    launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
+
+                    if (launcher.getVelocity() > LAUNCHER_MIN_VELOCITY) {
+                        windmillServo.setPower(1);
+                        intake.setPower(-0.5);
+                        leftIntakeServo.setPower(-0.5);
+                        rightIntakeServo.setPower(-0.5);
+                    } else {
+                        windmillServo.setPower(0);
+                        intake.setPower(0);
+                        leftIntakeServo.setPower(0);
+                        rightIntakeServo.setPower(0);
+                    }
+
+                    telemetry.addData("Status", "Launching");
+                    telemetry.addData("Velocity", launcher.getVelocity());
+                    telemetry.addData("Time left", "%.1f", LAUNCH_DURATION - timer.seconds());
+                    telemetry.update();
+                }
+
+                // 3) Shut launcher and intake down
+                windmillServo.setPower(0);
+                intake.setPower(0);
+                leftIntakeServo.setPower(0);
+                rightIntakeServo.setPower(0);
+                launcher.setVelocity(0);
+
+                telemetry.addData("Status", "Launch complete! Driving forward 10mm...");
                 telemetry.update();
+
             }
 
-            // 3) Shut launcher and intake down
-            windmillServo.setPower(0);
-            intake.setPower(0);
-            leftIntakeServo.setPower(0);
-            rightIntakeServo.setPower(0);
-            launcher.setVelocity(0);
-
-            telemetry.addData("Status", "Launch complete! Driving forward 10mm...");
-            telemetry.update();
 
             // 4) Drive forward 10 mm
             drive(DRIVE_SPEED, -250, DistanceUnit.MM, 0.5);
@@ -179,24 +185,24 @@ public class StarterBotAutolaunchsstraveclosetodocking extends LinearOpMode {
             telemetry.update();
 
             // 5) Strafe right 600 mm
-            strafe(DRIVE_SPEED, 1050, DistanceUnit.MM, 0.5);
+            strafe(DRIVE_SPEED, -1100, DistanceUnit.MM, 0.5);
 
             telemetry.addData("Status", "Driving backward...");
             telemetry.update();
 
             // 6) Drive backward -610 mm to return to start position
-            drive(DRIVE_SPEED, -2010, DistanceUnit.MM, 0.5);
+            drive(DRIVE_SPEED, -180, DistanceUnit.MM, 0.5);
 
             telemetry.addData("Status", "Auto Complete! Returned to start.");
             telemetry.update();
         }
-    }
 
-    private DcMotor[] driveMotors() {
+
+           private DcMotor[] driveMotors () {
         return new DcMotor[]{leftFrontDrive, rightFrontDrive, leftBackDrive, rightBackDrive};
     }
 
-    private void setDriveTargetsRelative(int lf, int rf, int lb, int rb, double speed) {
+        private void setDriveTargetsRelative ( int lf, int rf, int lb, int rb, double speed){
         leftFrontDrive.setTargetPosition(leftFrontDrive.getCurrentPosition() + lf);
         rightFrontDrive.setTargetPosition(rightFrontDrive.getCurrentPosition() + rf);
         leftBackDrive.setTargetPosition(leftBackDrive.getCurrentPosition() + lb);
@@ -208,7 +214,7 @@ public class StarterBotAutolaunchsstraveclosetodocking extends LinearOpMode {
         }
     }
 
-    private double maxDriveErrorTicks() {
+        private double maxDriveErrorTicks () {
         double max = 0;
         for (DcMotor m : driveMotors()) {
             max = Math.max(max, Math.abs(m.getTargetPosition() - m.getCurrentPosition()));
@@ -216,7 +222,8 @@ public class StarterBotAutolaunchsstraveclosetodocking extends LinearOpMode {
         return max;
     }
 
-    boolean drive(double speed, double distance, @NonNull DistanceUnit distanceUnit, double holdSeconds) {
+        boolean drive ( double speed, double distance, @NonNull DistanceUnit distanceUnit,
+        double holdSeconds){
         final double TOLERANCE_MM = 10;
         int targetTicks = (int) (distanceUnit.toMm(distance) * TICKS_PER_MM);
 
@@ -244,7 +251,8 @@ public class StarterBotAutolaunchsstraveclosetodocking extends LinearOpMode {
         return true;
     }
 
-    boolean strafe(double speed, double distance, @NonNull DistanceUnit distanceUnit, double holdSeconds) {
+        boolean strafe ( double speed, double distance, @NonNull DistanceUnit distanceUnit,
+        double holdSeconds){
         final double TOLERANCE_MM = 10;
         int targetTicks = (int) (distanceUnit.toMm(distance) * TICKS_PER_MM * STRAFE_CORRECTION);
 
@@ -268,29 +276,32 @@ public class StarterBotAutolaunchsstraveclosetodocking extends LinearOpMode {
         return true;
     }
 
-    boolean rotate(double speed, double angle, @NonNull AngleUnit angleUnit, double holdSeconds) {
-        final double TOLERANCE_MM = 10;
-        double targetMm = angleUnit.toRadians(angle) * ((TRACK_WIDTH_MM + WHEEL_BASE_MM) / 2.0);
-        int leftTarget = (int) -(targetMm * TICKS_PER_MM);
-        int rightTarget = (int) (targetMm * TICKS_PER_MM);
+        boolean rotate ( double speed, double angle, @NonNull AngleUnit angleUnit,
+        double holdSeconds) {
+            final double TOLERANCE_MM = 10;
+            double targetMm = angleUnit.toRadians(angle) * ((TRACK_WIDTH_MM + WHEEL_BASE_MM) / 2.0);
+            int leftTarget = (int) -(targetMm * TICKS_PER_MM);
+            int rightTarget = (int) (targetMm * TICKS_PER_MM);
 
-        setDriveTargetsRelative(leftTarget, rightTarget, leftTarget, rightTarget, speed);
+            setDriveTargetsRelative(leftTarget, rightTarget, leftTarget, rightTarget, speed);
 
-        driveTimer.reset();
-        while (opModeIsActive()) {
-            if (maxDriveErrorTicks() > (TOLERANCE_MM * TICKS_PER_MM)) {
-                driveTimer.reset();
+            driveTimer.reset();
+            while (opModeIsActive()) {
+                if (maxDriveErrorTicks() > (TOLERANCE_MM * TICKS_PER_MM)) {
+                    driveTimer.reset();
+                }
+                if (driveTimer.seconds() > holdSeconds) {
+                    break;
+                }
+                telemetry.addData("Status", "Rotating");
+                telemetry.update();
             }
-            if (driveTimer.seconds() > holdSeconds) {
-                break;
-            }
-            telemetry.addData("Status", "Rotating");
-            telemetry.update();
-        }
 
-        for (DcMotor m : driveMotors()) {
-            m.setPower(0);
+            for (DcMotor m : driveMotors()) {
+                m.setPower(0);
+            }
+            return true;
+
+
         }
-        return true;
-    }
 }
